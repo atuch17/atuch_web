@@ -10,8 +10,26 @@
 <meta property="og:description" content="Analítica avanzada, Big Data y motores analíticos para el sector financiero.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://atuch17.github.io/atuch_web/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#070b16">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://atuch17.github.io/atuch_web/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Adrián Turiel Charro">
 <meta property="og:image" content="https://atuch17.github.io/atuch_web/imagen/perfil.png">
+<meta property="og:image:alt" content="Retrato de Adrián Turiel Charro">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Adrián Turiel Charro — Senior Data Scientist">
+<meta name="twitter:description" content="Analítica avanzada, Big Data y motores analíticos para el sector financiero.">
+<meta name="twitter:image" content="https://atuch17.github.io/atuch_web/imagen/perfil.png">
 <link rel="icon" href="imagen/perfil.png" type="image/png">
+<link rel="apple-touch-icon" href="imagen/perfil.png">
+<link rel="me" href="https://github.com/atuch17">
+<link rel="preload" as="image" href="imagen/perfil.png" fetchpriority="high">
+<script>try{var t=localStorage.getItem("tema");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Adrián Turiel Charro","url":"https://atuch17.github.io/atuch_web/","image":"https://atuch17.github.io/atuch_web/imagen/perfil.png","jobTitle":"Senior Data Scientist","worksFor":{"@type":"Organization","name":"Management Solutions"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad Complutense de Madrid"},{"@type":"EducationalOrganization","name":"EOI — Escuela de Organización Industrial"},{"@type":"CollegeOrUniversity","name":"Universidad Pontificia Comillas ICAI-ICADE"}],"knowsAbout":["Data Science","Big Data","Machine Learning","ETL","AWS","Analítica avanzada"],"sameAs":["https://github.com/atuch17"]}
+</script>
 <style>
 :root{
   --bg:#070b16; --bg2:#0b1224; --card:rgba(255,255,255,.045);
@@ -19,13 +37,26 @@
   --cyan:#22d3ee; --violet:#8b5cf6; --pink:#ec4899; --green:#34d399;
   --grad:linear-gradient(92deg,var(--cyan),var(--violet) 55%,var(--pink));
   --radius:20px; --max:1140px;
+  --nav:rgba(7,11,22,.72); --nav-solid:rgba(7,11,22,.97); --chipbg:rgba(11,18,36,.92);
+  --hover:#fff; --accent-text:#22d3ee; --focus:#22d3ee;
+}
+:root[data-theme="light"]{
+  --bg:#f4f6fc; --bg2:#e8edf8; --card:rgba(255,255,255,.72);
+  --line:rgba(15,23,42,.14); --text:#0f172a; --muted:#3f4c63;
+  --nav:rgba(244,246,252,.8); --nav-solid:rgba(244,246,252,.98); --chipbg:rgba(255,255,255,.94);
+  --hover:#0f172a; --accent-text:#0369a1; --focus:#0369a1;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+body{background:var(--bg);transition:background .35s,color .35s;color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;overflow-x:hidden}
 ::selection{background:var(--violet);color:#fff}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem;transition:top .2s}
+.skip:focus{top:1rem}
+section[id],header[id]{scroll-margin-top:5.2rem}
 .wrap{width:min(var(--max),92%);margin:0 auto}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
@@ -41,17 +72,19 @@ img{max-width:100%;display:block}
 
 /* ---------- navegación ---------- */
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  background:rgba(7,11,22,.72);border-bottom:1px solid var(--line)}
+  background:var(--nav);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
 .logo{font-weight:800;letter-spacing:.04em;font-size:1.05rem;display:flex;align-items:center;gap:.55rem}
 .logo .dot{width:.65rem;height:.65rem;border-radius:50%;background:var(--grad);box-shadow:0 0 14px var(--violet)}
 .nav-links{display:flex;gap:1.6rem;font-size:.95rem;color:var(--muted)}
 .nav-links a{position:relative;padding:.2rem 0;transition:color .25s}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad);transition:width .3s}
-.nav-links a:hover{color:#fff}.nav-links a:hover::after{width:100%}
+.nav-links a:hover{color:var(--hover)}.nav-links a:hover::after{width:100%}
 .nav-cta{border:1px solid var(--line);border-radius:999px;padding:.42rem 1rem;color:var(--text)!important;transition:.25s}
 .nav-cta:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(34,211,238,.35)}
 .nav-cta::after{display:none}
+.theme-btn{background:none;border:1px solid var(--line);border-radius:999px;color:var(--text);padding:.35rem .7rem;cursor:pointer;font-size:.95rem;line-height:1.2;transition:.25s}
+.theme-btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
 .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:.35rem .6rem;cursor:pointer;font-size:1.05rem}
 
 /* ---------- hero ---------- */
@@ -63,7 +96,7 @@ nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 h1{font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.06;font-weight:850;letter-spacing:-.02em;margin:1.15rem 0 .4rem}
 .role{font-size:clamp(1.15rem,2.6vw,1.55rem);font-weight:650;min-height:2.1em}
-.role .typed{color:var(--cyan)}
+.role .typed{color:var(--accent-text)}
 .caret{display:inline-block;width:2px;height:1em;background:var(--cyan);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero p.lead{color:var(--muted);font-size:1.08rem;max-width:36rem;margin:.6rem 0 1.9rem}
@@ -82,11 +115,11 @@ h1{font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.06;font-weight:850;letter-sp
 @keyframes glow{from{opacity:.35}to{opacity:.65}}
 .portrait img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:30px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .portrait .chip{position:absolute;left:50%;transform:translateX(-50%);bottom:-1.05rem;white-space:nowrap;
-  background:rgba(11,18,36,.92);border:1px solid var(--line);border-radius:999px;padding:.45rem 1.1rem;font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+  background:var(--chipbg);border:1px solid var(--line);border-radius:999px;padding:.45rem 1.1rem;font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 
 /* ---------- secciones ---------- */
 section{padding:4.4rem 0 1.2rem}
-.kicker{color:var(--cyan);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem}
+.kicker{color:var(--accent-text);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem}
 h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:820;letter-spacing:-.015em;margin:.35rem 0 .6rem}
 .sub{color:var(--muted);max-width:44rem;margin-bottom:2.2rem}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
@@ -110,14 +143,14 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:820;letter-spacing:-.015em;mar
 .t-item:last-child{padding-bottom:.4rem}
 .t-item::before{content:"";position:absolute;left:calc(-2.1rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;
   background:var(--bg);border:3px solid var(--violet);box-shadow:0 0 14px rgba(139,92,246,.8)}
-.t-when{color:var(--cyan);font-weight:700;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase}
+.t-when{color:var(--accent-text);font-weight:700;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase}
 .t-item h3{font-size:1.22rem;margin:.15rem 0}
 .t-where{color:var(--muted);font-weight:600;margin-bottom:.35rem}
 .t-item p{color:var(--muted);max-width:46rem}
 
 /* formación */
 .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
-.edu .when{color:var(--cyan);font-weight:700;font-size:.85rem;letter-spacing:.05em}
+.edu .when{color:var(--accent-text);font-weight:700;font-size:.85rem;letter-spacing:.05em}
 .edu h3{margin:.3rem 0 .25rem}
 .edu p{color:var(--muted);font-size:.95rem}
 .cert{display:flex;align-items:center;gap:1rem}
@@ -129,7 +162,7 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:820;letter-spacing:-.015em;mar
 .skill-group h3 svg{width:1.2rem;height:1.2rem;fill:var(--cyan)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
 .chip-s{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:.3rem .85rem;font-size:.9rem;transition:.25s;cursor:default}
-.chip-s:hover{border-color:var(--violet);color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px rgba(139,92,246,.3)}
+.chip-s:hover{border-color:var(--violet);color:var(--hover);transform:translateY(-2px);box-shadow:0 8px 18px rgba(139,92,246,.3)}
 
 /* proyectos */
 .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.3rem}
@@ -144,7 +177,7 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:820;letter-spacing:-.015em;mar
 .proj h3{font-size:1.25rem}
 .proj p{color:var(--muted);flex:1}
 .proj .tags{display:flex;flex-wrap:wrap;gap:.45rem}
-.proj .tags span{font-size:.78rem;color:var(--cyan);border:1px solid rgba(34,211,238,.35);border-radius:999px;padding:.14rem .65rem}
+.proj .tags span{font-size:.78rem;color:var(--accent-text);border:1px solid rgba(34,211,238,.35);border-radius:999px;padding:.14rem .65rem}
 .proj .go{font-weight:700;color:var(--text);display:inline-flex;gap:.4rem;align-items:center;margin-top:.35rem}
 .proj .go .arrow{transition:transform .25s;color:var(--cyan)}
 .proj:hover .go .arrow{transform:translateX(5px)}
@@ -157,8 +190,27 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:820;letter-spacing:-.015em;mar
 .cta .btns{justify-content:center}
 footer{padding:2.6rem 0 2.2rem;color:var(--muted);font-size:.92rem}
 .foot{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:1.6rem}
-.foot a:hover{color:#fff}
+.foot a:hover{color:var(--hover)}
 
+/* pulido visual */
+:root[data-theme="light"] .chip-s{background:rgba(15,23,42,.05)}
+:root[data-theme="light"] .aurora{opacity:.55}
+:root[data-theme="light"] .card{box-shadow:0 10px 30px rgba(15,23,42,.06)}
+:root[data-theme="light"] .portrait img{box-shadow:0 24px 50px rgba(15,23,42,.22)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:60}
+nav.scrolled{box-shadow:0 12px 34px rgba(0,0,0,.28)}
+.nav-links a.active{color:var(--hover)}
+.nav-links a.active::after{width:100%}
+.card{position:relative}
+.proj:focus-within{border-color:rgba(34,211,238,.6)}
+.proj .go:focus-visible{outline-offset:5px}
+#toTop{position:fixed;right:1.1rem;bottom:1.1rem;z-index:55;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:1px solid var(--line);background:var(--chipbg);color:var(--text);font-size:1.15rem;cursor:pointer;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:.3s;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{border-color:var(--cyan)}
+.burger,.theme-btn{min-height:2.6rem;min-width:2.6rem}
+.hero .badge{box-shadow:0 8px 24px rgba(0,0,0,.18)}
 /* responsive */
 @media(max-width:900px){
   .hero-grid,.about{grid-template-columns:1fr}
@@ -168,11 +220,16 @@ footer{padding:2.6rem 0 2.2rem;color:var(--muted);font-size:.92rem}
 @media(max-width:720px){
   .burger{display:block}
   .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:.6rem 4%;
-    background:rgba(7,11,22,.97);border-bottom:1px solid var(--line);display:none}
+    background:var(--nav-solid);border-bottom:1px solid var(--line);display:none}
   .nav-links.open{display:flex}
   .nav-links a{padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.05)}
   .nav-cta{border:none;padding:.75rem 0}
   .stats{gap:1.4rem}
+}
+@media print{
+  nav,.aurora,#bg-canvas,.btns,.burger,.theme-btn{display:none!important}
+  body{background:#fff;color:#111}.reveal{opacity:1;transform:none}
+  .card{border-color:#ccc;background:#fff}section{padding:1.6rem 0}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -180,22 +237,27 @@ footer{padding:2.6rem 0 2.2rem;color:var(--muted);font-size:.92rem}
   .reveal{opacity:1;transform:none}
 }
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}#typed::after{content:"decisiones."}.burger,.theme-btn,#toTop{display:none}.nav-links{display:flex;position:static;flex-direction:row;flex-wrap:wrap;background:none}</style></noscript>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="aurora" aria-hidden="true"></div>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-<nav>
+<nav aria-label="Navegación principal">
   <div class="wrap nav-in">
     <a class="logo" href="#inicio"><span class="dot"></span>Adrián Turiel</a>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar a modo claro" aria-pressed="false">☀️</button>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">☰</button>
     <div class="nav-links" id="navLinks">
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#trayectoria">Trayectoria</a>
       <a href="#formacion">Formación</a>
       <a href="#skills">Skills</a>
       <a href="#proyectos">Proyectos</a>
-      <a class="nav-cta" href="https://github.com/atuch17" target="_blank" rel="noopener">GitHub</a>
+      <a href="#contacto">Contacto</a>
+      <a class="nav-cta" href="https://github.com/atuch17" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
 </nav>
@@ -203,38 +265,38 @@ footer{padding:2.6rem 0 2.2rem;color:var(--muted);font-size:.92rem}
 <header class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <span class="badge"><span class="pulse"></span>Senior Data Scientist · Management Solutions</span>
+      <span class="badge"><span class="pulse" aria-hidden="true"></span>Senior Data Scientist · Management Solutions</span>
       <h1>Hola, soy <span class="grad-text">Adrián Turiel Charro</span></h1>
-      <p class="role">Convierto datos en <span class="typed" id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+      <p class="role">Convierto datos en <span class="sr-only">decisiones.</span><span class="typed" id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></p>
       <p class="lead">Trabajo en analítica avanzada, motores analíticos y pipelines Big Data/ETL para clientes del sector financiero. Me gusta construir cosas que funcionan: desde modelos y motores de decisión hasta pequeñas webs con alma.</p>
       <div class="btns">
         <a class="btn btn-primary" href="#proyectos">Ver proyectos
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn btn-ghost" href="curriculum.pdf" target="_blank" rel="noopener">
+        <a class="btn btn-ghost" href="curriculum.pdf" download>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Descargar CV</a>
-        <a class="btn btn-ghost" href="https://github.com/atuch17" target="_blank" rel="noopener">
+        <a class="btn btn-ghost" href="https://github.com/atuch17" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           @atuch17</a>
       </div>
-      <div class="stats">
+      <div class="stats" aria-label="Datos destacados">
         <div class="stat"><b><span data-count="3">0</span>+</b><span>años en data science</span></div>
         <div class="stat"><b><span data-count="2">0</span></b><span>másteres completados</span></div>
         <div class="stat"><b><span data-count="15">0</span></b><span>repositorios en GitHub</span></div>
       </div>
     </div>
     <figure class="portrait">
-      <img src="imagen/perfil.png" alt="Retrato artístico en blanco y negro de Adrián Turiel Charro" width="1024" height="1024">
+      <img src="imagen/perfil.png" alt="Retrato artístico en blanco y negro de Adrián Turiel Charro" width="1024" height="1024" fetchpriority="high" decoding="async">
       <figcaption class="chip">Data · Big Data · IA generativa</figcaption>
     </figure>
   </div>
 </header>
 
-<main>
-<section id="sobre-mi">
+<main id="contenido">
+<section id="sobre-mi" aria-labelledby="h-sobre">
   <div class="wrap">
     <p class="kicker reveal">Sobre mí</p>
-    <h2 class="reveal">Ingeniero de datos con <span class="grad-text">mentalidad de producto</span></h2>
+    <h2 class="reveal" id="h-sobre">Ingeniero de datos con <span class="grad-text">mentalidad de producto</span></h2>
     <p class="sub reveal">Formado en Ingeniería Informática y especializado con dos másteres, hoy diseño soluciones analíticas para banca y finanzas: motores que deciden, pipelines que escalan y cuadros de mando que la gente entiende.</p>
     <div class="about">
       <article class="card reveal">
@@ -245,37 +307,37 @@ footer{padding:2.6rem 0 2.2rem;color:var(--muted);font-size:.92rem}
       <article class="card reveal">
         <h3>En qué trabajo</h3>
         <ul class="focus">
-          <li><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span><b>Analítica avanzada</b> y motores analíticos para el sector financiero.</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zm-9 9l9 5 9-5M3 16l9 5 9-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Big Data y ETL</b>: procesamiento distribuido y pipelines de datos robustos.</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 2-1.4 3.4h-6c0-1.4-.5-2.5-1.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7zM9 21h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>IA aplicada</b>: machine learning e IA generativa con criterio, no por moda.</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Automatización</b>: si algo se repite, se programa.</span></li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span><b>Analítica avanzada</b> y motores analíticos para el sector financiero.</span></li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zm-9 9l9 5 9-5M3 16l9 5 9-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Big Data y ETL</b>: procesamiento distribuido y pipelines de datos robustos.</span></li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.4 2-1.4 3.4h-6c0-1.4-.5-2.5-1.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7zM9 21h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>IA aplicada</b>: machine learning e IA generativa con criterio, no por moda.</span></li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Automatización</b>: si algo se repite, se programa.</span></li>
         </ul>
       </article>
     </div>
   </div>
 </section>
 
-<section id="trayectoria">
+<section id="trayectoria" aria-labelledby="h-tray">
   <div class="wrap">
     <p class="kicker reveal">Trayectoria</p>
-    <h2 class="reveal">Experiencia <span class="grad-text">profesional</span></h2>
+    <h2 class="reveal" id="h-tray">Experiencia <span class="grad-text">profesional</span></h2>
     <p class="sub reveal">De las redes de telecomunicaciones a la analítica financiera: un camino de ingeniería, datos y negocio.</p>
     <div class="timeline">
       <article class="t-item reveal">
-        <p class="t-when">Junio 2023 — Actualidad</p>
-        <h3>Senior Data Scientist</h3>
+        <p class="t-when"><time datetime="2023-06">Junio 2023 — Actualidad</time></p>
+        <h3 lang="en">Senior Data Scientist</h3>
         <p class="t-where">Management Solutions</p>
         <p>Analítica avanzada, desarrollo de motores analíticos y procesamiento Big Data con pipelines ETL para clientes del sector financiero.</p>
       </article>
       <article class="t-item reveal">
-        <p class="t-when">2022 — 2023</p>
-        <h3>Pre-sales Engineer</h3>
+        <p class="t-when"><time datetime="2022">2022 — 2023</time></p>
+        <h3 lang="en">Pre-sales Engineer</h3>
         <p class="t-where">Telefónica de España</p>
         <p>Ingeniería de preventa: diseño de soluciones técnicas y apoyo comercial a grandes clientes.</p>
       </article>
       <article class="t-item reveal">
-        <p class="t-when">2022</p>
-        <h3>Intern de automatización de redes</h3>
+        <p class="t-when"><time datetime="2022">2022</time></p>
+        <h3>Becario de automatización de redes</h3>
         <p class="t-where">Telefónica Móviles España</p>
         <p>Automatización de sistemas y procesos de red móvil, mi primera inmersión en datos a gran escala.</p>
       </article>
@@ -283,40 +345,40 @@ footer{padding:2.6rem 0 2.2rem;color:var(--muted);font-size:.92rem}
   </div>
 </section>
 
-<section id="formacion">
+<section id="formacion" aria-labelledby="h-form">
   <div class="wrap">
     <p class="kicker reveal">Formación</p>
-    <h2 class="reveal">Estudios y <span class="grad-text">certificaciones</span></h2>
+    <h2 class="reveal" id="h-form">Estudios y <span class="grad-text">certificaciones</span></h2>
     <p class="sub reveal">Base de ingeniería, especialización en datos y visión de negocio.</p>
     <div class="edu-grid">
       <article class="card edu reveal">
-        <p class="when">2018 — 2022</p>
+        <p class="when"><time datetime="2018">2018 — 2022</time></p>
         <h3>Ingeniería Informática</h3>
         <p>Universidad Complutense de Madrid</p>
       </article>
       <article class="card edu reveal">
-        <p class="when">2022 — 2023</p>
+        <p class="when"><time datetime="2022">2022 — 2023</time></p>
         <h3>Máster en Big Data &amp; Business Analytics</h3>
         <p>EOI — Escuela de Organización Industrial</p>
       </article>
       <article class="card edu reveal">
-        <p class="when">2023 — 2025</p>
+        <p class="when"><time datetime="2023">2023 — 2025</time></p>
         <h3>Máster en Consultoría de Negocio</h3>
         <p>Universidad Pontificia Comillas ICAI-ICADE</p>
       </article>
       <article class="card edu cert reveal">
-        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.1-.5 1 3 3 1-.5 3.1L23 13l-2 2.3.5 3.1-3 1-1 3-3.1-.5L12 24l-2.4-2.1-3.1.5-1-3-3-1 .5-3.1L1 13l2-2.3L2.5 7.6l3-1 1-3 3.1.5L12 2zm-1.2 14.6l5-5-1.4-1.4-3.6 3.6-1.6-1.6-1.4 1.4 3 3z" transform="scale(.92)"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.1-.5 1 3 3 1-.5 3.1L23 13l-2 2.3.5 3.1-3 1-1 3-3.1-.5L12 24l-2.4-2.1-3.1.5-1-3-3-1 .5-3.1L1 13l2-2.3L2.5 7.6l3-1 1-3 3.1.5L12 2zm-1.2 14.6l5-5-1.4-1.4-3.6 3.6-1.6-1.6-1.4 1.4 3 3z" transform="scale(.92)"/></svg>
         <div>
-          <p class="when">2024</p>
-          <h3>AWS Certified Cloud Practitioner</h3>
+          <p class="when"><time datetime="2024">2024</time></p>
+          <h3 lang="en">AWS Certified Cloud Practitioner</h3>
           <p>Amazon Web Services</p>
         </div>
       </article>
       <article class="card edu cert reveal">
-        <svg viewBox="0 0 24 24"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zm7 11l.9 2.6L22.5 16.5l-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13zM5 15l.7 2 2 .7-2 .7L5 20.5l-.7-2.1-2-.7 2-.7L5 15z"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zm7 11l.9 2.6L22.5 16.5l-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13zM5 15l.7 2 2 .7-2 .7L5 20.5l-.7-2.1-2-.7 2-.7L5 15z"/></svg>
         <div>
-          <p class="when">2026</p>
-          <h3>Generative AI Essentials</h3>
+          <p class="when"><time datetime="2026">2026</time></p>
+          <h3 lang="en">Generative AI Essentials</h3>
           <p>Coursera</p>
         </div>
       </article>
@@ -324,93 +386,97 @@ footer{padding:2.6rem 0 2.2rem;color:var(--muted);font-size:.92rem}
   </div>
 </section>
 
-<section id="skills">
+<section id="skills" aria-labelledby="h-skills">
   <div class="wrap">
     <p class="kicker reveal">Skills</p>
-    <h2 class="reveal">Mi caja de <span class="grad-text">herramientas</span></h2>
+    <h2 class="reveal" id="h-skills">Mi caja de <span class="grad-text">herramientas</span></h2>
     <p class="sub reveal">Tecnologías con las que trabajo a diario, agrupadas por lo que resuelven.</p>
     <div class="skills-grid">
       <article class="card skill-group reveal">
-        <h3><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lenguajes</h3>
+        <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Lenguajes</h3>
         <div class="chips"><span class="chip-s">Python</span><span class="chip-s">SQL</span><span class="chip-s">Java</span><span class="chip-s">C++</span><span class="chip-s">R</span></div>
       </article>
       <article class="card skill-group reveal">
-        <h3><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zm-9 9l9 5 9-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Big Data</h3>
+        <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zm-9 9l9 5 9-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Big Data</h3>
         <div class="chips"><span class="chip-s">Spark / PySpark</span><span class="chip-s">ETL</span><span class="chip-s">MongoDB</span><span class="chip-s">Neo4j</span></div>
       </article>
       <article class="card skill-group reveal">
-        <h3><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 10 4.5 4.5 0 0 1 18 18H7z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>Cloud &amp; ML</h3>
+        <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19.5 10 4.5 4.5 0 0 1 18 18H7z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>Cloud &amp; ML</h3>
         <div class="chips"><span class="chip-s">AWS</span><span class="chip-s">SageMaker</span><span class="chip-s">Athena</span><span class="chip-s">scikit-learn</span><span class="chip-s">TensorFlow</span></div>
       </article>
       <article class="card skill-group reveal">
-        <h3><svg viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Visualización &amp; flujo</h3>
+        <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Visualización &amp; flujo</h3>
         <div class="chips"><span class="chip-s">Power BI</span><span class="chip-s">Tableau</span><span class="chip-s">Git</span><span class="chip-s">GitHub</span></div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="proyectos">
+<section id="proyectos" aria-labelledby="h-proj">
   <div class="wrap">
     <p class="kicker reveal">Proyectos</p>
-    <h2 class="reveal">Cosas que he <span class="grad-text">construido</span></h2>
+    <h2 class="reveal" id="h-proj">Cosas que he <span class="grad-text">construido</span></h2>
     <p class="sub reveal">Proyectos personales donde practico lo que predico: producto simple, código limpio y un punto de diversión.</p>
     <div class="proj-grid">
       <article class="card proj reveal">
-        <div class="art art-tomate">
-          <svg viewBox="0 0 24 24"><path d="M12 7c.6-1.8 2-3 4-3.4-.3 1.6-1.2 2.9-2.6 3.6 3.9.6 6.6 3.4 6.6 7.1 0 4-3.6 6.7-8 6.7s-8-2.7-8-6.7c0-3.7 2.7-6.5 6.6-7.1C9.2 6.5 8.3 5.2 8 3.6c2 .4 3.4 1.6 4 3.4z"/></svg>
+        <div class="art art-tomate" aria-hidden="true">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 7c.6-1.8 2-3 4-3.4-.3 1.6-1.2 2.9-2.6 3.6 3.9.6 6.6 3.4 6.6 7.1 0 4-3.6 6.7-8 6.7s-8-2.7-8-6.7c0-3.7 2.7-6.5 6.6-7.1C9.2 6.5 8.3 5.2 8 3.6c2 .4 3.4 1.6 4 3.4z"/></svg>
         </div>
         <div class="body">
           <h3>Los Tomates de Encarna</h3>
           <p>Web-regalo para mi abuela Encarna: su salsa de tomate casera en tarros, con pedidos por WhatsApp. Diseño móvil, galería «del huerto al tarro» y cero complicación.</p>
           <div class="tags"><span>HTML</span><span>CSS</span><span>GitHub Pages</span></div>
-          <a class="go" href="https://github.com/atuch17/Tarros-Tomate" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+          <a class="go" href="https://github.com/atuch17/Tarros-Tomate" target="_blank" rel="noopener noreferrer" aria-label="Ver Los Tomates de Encarna en GitHub (se abre en una pestaña nueva)">Ver en GitHub <span class="arrow">→</span></a>
         </div>
       </article>
       <article class="card proj reveal">
-        <div class="art art-pato">
-          <svg viewBox="0 0 24 24"><path d="M20.6 9.2c-.9.4-1.9.6-2.9.6a5.2 5.2 0 0 0-9.9 2.4c-.6.1-1.2.3-1.8.6-1 .5-1.6 1.3-1.6 2.2 0 2.3 3.4 4 7.6 4 4.9 0 8-2.6 8-6.6 0-.6-.1-1.2-.3-1.8.6-.4 1.1-1 1.4-1.7l-.5.3zM10 8.2a1.15 1.15 0 1 1 0-2.3 1.15 1.15 0 0 1 0 2.3zM21.8 4.6c-.7-.2-1.5-.1-2.1.3-.5.3-.9.9-1 1.5l-1.9.8 2.2.7c.2.5.6.9 1.1 1.1.8.3 1.7 0 2.2-.7.5-.8.4-1.9-.2-2.6-.1-.5-.2-1-.3-1.1z"/></svg>
+        <div class="art art-pato" aria-hidden="true">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20.6 9.2c-.9.4-1.9.6-2.9.6a5.2 5.2 0 0 0-9.9 2.4c-.6.1-1.2.3-1.8.6-1 .5-1.6 1.3-1.6 2.2 0 2.3 3.4 4 7.6 4 4.9 0 8-2.6 8-6.6 0-.6-.1-1.2-.3-1.8.6-.4 1.1-1 1.4-1.7l-.5.3zM10 8.2a1.15 1.15 0 1 1 0-2.3 1.15 1.15 0 0 1 0 2.3zM21.8 4.6c-.7-.2-1.5-.1-2.1.3-.5.3-.9.9-1 1.5l-1.9.8 2.2.7c.2.5.6.9 1.1 1.1.8.3 1.7 0 2.2-.7.5-.8.4-1.9-.2-2.6-.1-.5-.2-1-.3-1.1z"/></svg>
         </div>
         <div class="body">
           <h3>DuckForABuck</h3>
           <p>Cada donación hace caer un pato nuevo a la piscina en tiempo real. Cuanto más dona la gente, más crece el estanque: simple, divertido y pensado para volverse viral.</p>
           <div class="tags"><span>TypeScript</span><span>Tiempo real</span><span>Experimento viral</span></div>
-          <a class="go" href="https://github.com/atuch17/DuckForABuck" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+          <a class="go" href="https://github.com/atuch17/DuckForABuck" target="_blank" rel="noopener noreferrer" aria-label="Ver DuckForABuck en GitHub (se abre en una pestaña nueva)">Ver en GitHub <span class="arrow">→</span></a>
         </div>
       </article>
       <article class="card proj reveal">
-        <div class="art art-regalo">
-          <svg viewBox="0 0 24 24"><path d="M12 8.5c-1.9 0-4.5-1-4.5-3C7.5 3.8 9 3 10.2 3 12 3 12 5.4 12 8.5zm0 0c1.9 0 4.5-1 4.5-3C16.5 3.8 15 3 13.8 3 12 3 12 5.4 12 8.5zM4 8.5h16V12H4V8.5zm1 5h6v8H5v-8zm8 0h6v8h-6v-8z"/></svg>
+        <div class="art art-regalo" aria-hidden="true">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 8.5c-1.9 0-4.5-1-4.5-3C7.5 3.8 9 3 10.2 3 12 3 12 5.4 12 8.5zm0 0c1.9 0 4.5-1 4.5-3C16.5 3.8 15 3 13.8 3 12 3 12 5.4 12 8.5zM4 8.5h16V12H4V8.5zm1 5h6v8H5v-8zm8 0h6v8h-6v-8z"/></svg>
         </div>
         <div class="body">
           <h3>Regalista</h3>
           <p>Tu lista personal de regalos y cumpleaños sin complicaciones: añade a tus seres queridos, anota ideas y deja que la app te recuerde quién es el siguiente.</p>
           <div class="tags"><span>TypeScript</span><span>Productividad</span><span>App web</span></div>
-          <a class="go" href="https://github.com/atuch17/Regalista" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+          <a class="go" href="https://github.com/atuch17/Regalista" target="_blank" rel="noopener noreferrer" aria-label="Ver Regalista en GitHub (se abre en una pestaña nueva)">Ver en GitHub <span class="arrow">→</span></a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
+<section id="contacto" aria-labelledby="h-contacto" style="padding-top:1rem">
 <div class="wrap">
   <div class="cta reveal">
-    <h2>¿Hablamos de <span class="grad-text">datos</span>?</h2>
+    <p class="kicker">Contacto</p>
+    <h2 id="h-contacto">¿Hablamos de <span class="grad-text">datos</span>?</h2>
     <p>Si quieres ver cómo trabajo, mi código está en GitHub. Y si prefieres el resumen clásico, aquí tienes mi CV.</p>
     <div class="btns">
-      <a class="btn btn-primary" href="https://github.com/atuch17" target="_blank" rel="noopener">github.com/atuch17</a>
-      <a class="btn btn-ghost" href="curriculum.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a>
+      <a class="btn btn-primary" href="https://github.com/atuch17" target="_blank" rel="noopener noreferrer" aria-label="Perfil de GitHub de Adrián (se abre en una pestaña nueva)">github.com/atuch17</a>
+      <a class="btn btn-ghost" href="curriculum.pdf" download>Descargar CV (PDF)</a>
     </div>
   </div>
 </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap foot">
     <span>© <span id="year">2026</span> Adrián Turiel Charro · Hecho a mano, sin plantillas.</span>
-    <span><a href="#inicio">Volver arriba ↑</a> · <a href="https://github.com/atuch17" target="_blank" rel="noopener">GitHub</a></span>
+    <span><a href="#inicio">Volver arriba ↑</a> · <a href="https://github.com/atuch17" target="_blank" rel="noopener noreferrer">GitHub</a></span>
   </div>
 </footer>
+<button id="toTop" type="button" aria-label="Volver arriba">↑</button>
 
 <script>
 (function(){
@@ -418,14 +484,64 @@ footer{padding:2.6rem 0 2.2rem;color:var(--muted);font-size:.92rem}
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* modo claro / oscuro */
+  var themeBtn = document.getElementById("themeBtn");
+  function syncTheme(){
+    var light = document.documentElement.dataset.theme === "light";
+    themeBtn.textContent = light ? "🌙" : "☀️";
+    themeBtn.setAttribute("aria-pressed", light);
+    themeBtn.setAttribute("aria-label", light ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", light ? "#f4f6fc" : "#070b16");
+  }
+  themeBtn.addEventListener("click", function(){
+    var light = document.documentElement.dataset.theme === "light";
+    if(light) delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = "light";
+    try{ localStorage.setItem("tema", light ? "dark" : "light"); }catch(e){}
+    syncTheme();
+  });
+  syncTheme();
+
   /* menú móvil */
   var burger = document.getElementById("burger"), links = document.getElementById("navLinks");
   burger.addEventListener("click", function(){
     var open = links.classList.toggle("open");
     burger.setAttribute("aria-expanded", open);
   });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && links.classList.contains("open")){
+      links.classList.remove("open"); burger.setAttribute("aria-expanded","false"); burger.focus();
+    }
+  });
   links.addEventListener("click", function(e){
     if(e.target.tagName === "A"){ links.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
+  });
+
+  /* barra de progreso, sombra nav, enlace activo y volver arriba */
+  var progress = document.getElementById("progress"), toTop = document.getElementById("toTop"),
+      navEl = document.querySelector("nav"), navAs = links.querySelectorAll('a[href^="#"]');
+  function onScroll(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    navEl.classList.toggle("scrolled", h.scrollTop > 10);
+    toTop.classList.toggle("show", h.scrollTop > 700);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"}); });
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){
+        navAs.forEach(function(a){
+          var on = a.getAttribute("href") === "#" + en.target.id;
+          a.classList.toggle("active", on);
+          if(on) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current");
+        });
+      }
+    });
+  }, {rootMargin:"-40% 0px -55% 0px"});
+  ["sobre-mi","trayectoria","formacion","skills","proyectos","contacto"].forEach(function(id){
+    var el = document.getElementById(id); if(el) spy.observe(el);
   });
 
   /* texto rotando en el hero */
@@ -527,11 +643,12 @@ footer{padding:2.6rem 0 2.2rem;color:var(--muted);font-size:.92rem}
         ctx.stroke();
       }
     }
-    if(!reduced) requestAnimationFrame(draw);
+    if(!reduced && !document.hidden) requestAnimationFrame(draw);
   }
-  window.addEventListener("resize", resize);
-  window.addEventListener("mousemove", function(e){ mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener("resize", resize, {passive:true});
+  window.addEventListener("mousemove", function(e){ mouse.x = e.clientX; mouse.y = e.clientY; }, {passive:true});
   window.addEventListener("mouseout", function(){ mouse.x = -9999; mouse.y = -9999; });
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden && !reduced) draw(); });
   resize(); draw();
 })();
 </script>
